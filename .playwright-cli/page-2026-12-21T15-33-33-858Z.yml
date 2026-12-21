@@ -1,0 +1,43 @@
+- generic [active] [ref=f16e1]:
+  - generic [ref=f16e2]:
+    - generic [ref=f16e3]:
+      - link "KoinBX Home" [ref=f16e5] [cursor=pointer]:
+        - /url: https://koinbx.com
+        - img "KoinBX Logo" [ref=f16e6]
+      - generic [ref=f16e8]:
+        - generic [ref=f16e9]:
+          - button "Go back" [ref=f16e10] [cursor=pointer]
+          - generic [ref=f16e13]: Log In
+          - button "Button" [ref=f16e15] [cursor=pointer]
+        - generic [ref=f16e23]: Get started in just a few clicks and trade the latest cryptocurrencies from around the globe.
+        - generic [ref=f16e24]:
+          - textbox "Email/Mobile Number" [ref=f16e27]
+          - generic [ref=f16e29]:
+            - textbox "Password" [ref=f16e30]
+            - button [ref=f16e31]
+          - generic [ref=f16e37]: Forgot Password
+          - button "Login" [disabled] [ref=f16e38] [cursor=pointer]
+      - generic [ref=f16e39]:
+        - text: Create a
+        - link "KoinBX Account" [ref=f16e41] [cursor=pointer]:
+          - /url: /register
+    - contentinfo [ref=f16e42]:
+      - navigation [ref=f16e44]:
+        - list [ref=f16e45]:
+          - listitem [ref=f16e46]:
+            - link "Help" [ref=f16e47] [cursor=pointer]:
+              - /url: https://koinbxsupport.freshdesk.com/support/tickets/new
+          - listitem [ref=f16e48]:
+            - link "Cookies" [ref=f16e49] [cursor=pointer]:
+              - /url: https://koinbx.com/legal?tab=use-of-cookies
+          - listitem [ref=f16e50]:
+            - link "Privacy Policy" [ref=f16e51] [cursor=pointer]:
+              - /url: https://koinbx.com/legal?tab=privacy-policy
+          - listitem [ref=f16e52]:
+            - link "Terms of Service" [ref=f16e53] [cursor=pointer]:
+              - /url: https://koinbx.com/legal?tab=terms-and-use
+  - alert [ref=f16e54]
+  - iframe [ref=f16e57]:
+    - generic [ref=f19e6]:
+      - text: protected by
+      - strong [ref=f19e7]: reCAPTCHA

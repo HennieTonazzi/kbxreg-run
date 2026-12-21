@@ -1,0 +1,56 @@
+- generic [active] [ref=f9e1]:
+  - generic [ref=f9e2]:
+    - generic [ref=f9e5]:
+      - link "KoinBX Home" [ref=f9e61] [cursor=pointer]:
+        - /url: https://koinbx.com
+        - img "KoinBX Logo" [ref=f9e62]
+      - generic [ref=f9e6]:
+        - generic [ref=f9e7]:
+          - generic [ref=f9e8]:
+            - button "Go back" [ref=f9e9] [cursor=pointer]
+            - generic [ref=f9e12]: Create Account
+          - generic [ref=f9e13]:
+            - textbox "Email Id" [ref=f9e16]: kbxk5l9oowm@euploading.com
+            - generic [ref=f9e17]:
+              - generic [ref=f9e18] [cursor=pointer]:
+                - img "country flag" [ref=f9e19]
+                - text: "+91"
+              - textbox "Mobile number" [ref=f9e21]: "9876543210"
+            - generic [ref=f9e22]:
+              - generic [ref=f9e24]:
+                - textbox "Password" [ref=f9e25]: Kx9!mQ7#vR2@tL5$
+                - button [ref=f9e26]
+              - generic [ref=f9e67]: Strong
+            - textbox "Referral Code (Optional)" [ref=f9e34]
+            - generic [ref=f9e35]:
+              - checkbox "By creating an account, I agree to KoinBX Terms of Service and Privacy Policy." [checked] [ref=f9e36]
+              - generic [ref=f9e37]: By creating an account, I agree to KoinBX Terms of Service and Privacy Policy.
+            - button "Creating…" [disabled] [ref=f9e74] [cursor=pointer]
+        - generic [ref=f9e40]:
+          - text: Existing Account?
+          - link "Log In" [ref=f9e42] [cursor=pointer]:
+            - /url: /login
+        - generic [ref=f9e44]:
+          - text: Register as Corporate Account?
+          - link "Signup here" [ref=f9e63] [cursor=pointer]:
+            - /url: /register?corporate=true
+    - contentinfo [ref=f9e47]:
+      - navigation [ref=f9e49]:
+        - list [ref=f9e50]:
+          - listitem [ref=f9e51]:
+            - link "Help" [ref=f9e52] [cursor=pointer]:
+              - /url: https://koinbxsupport.freshdesk.com/support/tickets/new
+          - listitem [ref=f9e53]:
+            - link "Cookies" [ref=f9e54] [cursor=pointer]:
+              - /url: https://koinbx.com/legal?tab=use-of-cookies
+          - listitem [ref=f9e55]:
+            - link "Privacy Policy" [ref=f9e56] [cursor=pointer]:
+              - /url: https://koinbx.com/legal?tab=privacy-policy
+          - listitem [ref=f9e57]:
+            - link "Terms of Service" [ref=f9e58] [cursor=pointer]:
+              - /url: https://koinbx.com/legal?tab=terms-and-use
+  - alert [ref=f9e59]
+  - iframe [ref=f9e66]:
+    - generic [ref=f10e6]:
+      - text: protected by
+      - strong [ref=f10e7]: reCAPTCHA

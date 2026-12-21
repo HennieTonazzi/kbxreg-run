@@ -1,0 +1,50 @@
+- generic [ref=f9e1]:
+  - generic [ref=f9e2]:
+    - generic [ref=f9e5]:
+      - generic:
+        - link "KoinBX Home":
+          - /url: https://koinbx.com
+      - generic [ref=f9e6]:
+        - generic [ref=f9e7]:
+          - generic [ref=f9e8]:
+            - button "Go back" [ref=f9e9] [cursor=pointer]
+            - generic [ref=f9e12]: Create Account
+          - generic [ref=f9e13]:
+            - textbox "Email Id" [active] [ref=f9e16]
+            - generic [ref=f9e17]:
+              - generic [ref=f9e18] [cursor=pointer]:
+                - img "country flag" [ref=f9e19]
+                - text: "+91"
+              - textbox "Mobile number" [ref=f9e21]
+            - generic [ref=f9e24]:
+              - textbox "Password" [ref=f9e25]
+              - button [ref=f9e26]
+            - textbox "Referral Code (Optional)" [ref=f9e34]
+            - generic [ref=f9e35]:
+              - checkbox "By creating an account, I agree to KoinBX Terms of Service and Privacy Policy." [ref=f9e36]
+              - generic [ref=f9e37]: By creating an account, I agree to KoinBX Terms of Service and Privacy Policy.
+            - button "Create Account" [disabled] [ref=f9e38] [cursor=pointer]
+        - generic [ref=f9e40]:
+          - text: Existing Account?
+          - link "Log In" [ref=f9e42] [cursor=pointer]:
+            - /url: /login
+        - generic [ref=f9e44]:
+          - text: Register as Corporate Account?
+          - link "Signup here" [ref=f9e46] [cursor=pointer]:
+            - /url: https://koinbxsupport.freshdesk.com/support/tickets/new
+    - contentinfo [ref=f9e47]:
+      - navigation [ref=f9e49]:
+        - list [ref=f9e50]:
+          - listitem [ref=f9e51]:
+            - link "Help" [ref=f9e52] [cursor=pointer]:
+              - /url: https://koinbxsupport.freshdesk.com/support/tickets/new
+          - listitem [ref=f9e53]:
+            - link "Cookies" [ref=f9e54] [cursor=pointer]:
+              - /url: https://koinbx.com/legal?tab=use-of-cookies
+          - listitem [ref=f9e55]:
+            - link "Privacy Policy" [ref=f9e56] [cursor=pointer]:
+              - /url: https://koinbx.com/legal?tab=privacy-policy
+          - listitem [ref=f9e57]:
+            - link "Terms of Service" [ref=f9e58] [cursor=pointer]:
+              - /url: https://koinbx.com/legal?tab=terms-and-use
+  - alert [ref=f9e59]
