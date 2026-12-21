@@ -30,19 +30,37 @@ def gen_password():
     return "Kx9!" + s + "@7mQ"
 
 
+def _members(j):
+    if isinstance(j, dict):
+        return j.get("hydra:member") or j.get("data") or []
+    if isinstance(j, list):
+        return j
+    return []
+
+
 def mailtm_session():
     s = requests.Session()
     s.headers.update({"Content-Type": "application/json", "Accept": "application/json"})
-    r = s.get("https://api.mail.tm/domains", timeout=30)
-    doms = [(d.get("domain"), d.get("isActive")) for d in r.json().get("hydra:member", [])]
-    log("MAILTM_DOMAINS", doms)
     dom = None
-    for d, act in doms:
-        if act:
-            dom = d
+    for attempt in range(3):
+        try:
+            r = s.get("https://api.mail.tm/domains", timeout=30)
+            log("MAILTM_DOMAINS_RAW", r.status_code, r.text[:300])
+            doms = [(d.get("domain"), d.get("isActive")) for d in _members(r.json()) if isinstance(d, dict)]
+            for d, act in doms:
+                if d and act:
+                    dom = d
+                    break
+            if not dom and doms:
+                dom = doms[0][0]
+        except Exception as e:
+            log("MAILTM_DOM_ERR", str(e)[:200])
+        if dom:
             break
+        time.sleep(3)
     if not dom:
-        dom = doms[0][0]
+        dom = "euploading.com"
+    log("MAILTM_DOM", dom)
     name = "kbx" + "".join(random.choice(string.ascii_lowercase + string.digits) for _ in range(8))
     addr = f"{name}@{dom}"
     pw = "Abcd@12345"
@@ -51,8 +69,10 @@ def mailtm_session():
     if r.status_code not in (200, 201):
         return None
     r = s.post("https://api.mail.tm/token", json={"address": addr, "password": pw}, timeout=30)
-    tok = r.json().get("token")
-    return {"address": addr, "password": pw, "token": tok, "id": r.json().get("id")}
+    tj = r.json()
+    tok = tj.get("token") if isinstance(tj, dict) else None
+    log("MAILTM_TOKEN", r.status_code, str(tok)[:40])
+    return {"address": addr, "password": pw, "token": tok, "id": tj.get("id") if isinstance(tj, dict) else None}
 
 
 def poll_otp(addr, mtok, timeout_s=180):
@@ -62,9 +82,11 @@ def poll_otp(addr, mtok, timeout_s=180):
     while time.time() - t0 < timeout_s:
         try:
             r = requests.get("https://api.mail.tm/messages?page=1", headers=h, timeout=30)
-            msgs = r.json().get("hydra:member", [])
+            msgs = _members(r.json())
             log("MAILTM_MSGS", len(msgs), [m.get("subject") for m in msgs][:5])
             for m in msgs:
+                if not isinstance(m, dict):
+                    continue
                 mid = m.get("id")
                 if mid in seen:
                     continue
