@@ -11,8 +11,9 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 os.makedirs(OUT, exist_ok=True)
 
 
-def log(*a):
-    print(*a, flush=True)
+def log(*a, **kw):
+    kw.setdefault("flush", True)
+    print(*a, **kw)
 
 
 def jdump(name, obj):
