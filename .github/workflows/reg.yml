@@ -1,0 +1,28 @@
+name: kbxreg
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'reg.py'
+      - '.github/workflows/reg.yml'
+jobs:
+  reg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: deps
+        run: |
+          pip install playwright requests
+          python -m playwright install --with-deps chromium
+          sudo apt-get update -qq && sudo apt-get install -y xvfb
+      - name: run
+        run: xvfb-run -a -s "-screen 0 1440x900x24" python reg.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out
+          path: out/
